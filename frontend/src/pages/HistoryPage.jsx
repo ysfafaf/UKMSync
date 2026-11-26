@@ -64,9 +64,6 @@ function HistoryPage() {
                 <h1 className="text-2xl font-bold font-sketch text-[#192118] tracking-wide">
                   Riwayat Pertandingan
                 </h1>
-                <p className="text-xs font-mono font-semibold text-slate-600">
-                  Rekam jejak sesi mabar & papan skor multi-sport
-                </p>
               </div>
             </div>
 
@@ -88,18 +85,16 @@ function HistoryPage() {
             <button
               type="button"
               onClick={() => handleTabChange('sessions')}
-              className={`py-2 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition-all min-w-0 ${
-                activeTab === 'sessions'
+              className={`py-2 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition-all min-w-0 ${activeTab === 'sessions'
                   ? 'bg-[#527D48] text-white border-2 border-[#192118] shadow-[2px_2px_0px_#192118]'
                   : 'text-slate-700 hover:text-slate-900'
-              }`}
+                }`}
             >
               <ShuttlecockIcon className="w-4 h-4 shrink-0" />
               <span className="font-sketch text-sm sm:text-base truncate">Sesi Match Making</span>
               {sessions && sessions.length > 0 && (
-                <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full font-black shrink-0 ${
-                  activeTab === 'sessions' ? 'bg-white text-[#274221]' : 'bg-[#F7F8F5] text-[#192118] border border-[#192118]'
-                }`}>
+                <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full font-black shrink-0 ${activeTab === 'sessions' ? 'bg-white text-[#274221]' : 'bg-[#F7F8F5] text-[#192118] border border-[#192118]'
+                  }`}>
                   {sessions.length}
                 </span>
               )}
@@ -108,18 +103,16 @@ function HistoryPage() {
             <button
               type="button"
               onClick={() => handleTabChange('regular')}
-              className={`py-2 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition-all min-w-0 ${
-                activeTab === 'regular'
+              className={`py-2 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition-all min-w-0 ${activeTab === 'regular'
                   ? 'bg-[#527D48] text-white border-2 border-[#192118] shadow-[2px_2px_0px_#192118]'
                   : 'text-slate-700 hover:text-slate-900'
-              }`}
+                }`}
             >
               <ScoreboardIcon className="w-4 h-4 shrink-0" />
               <span className="font-sketch text-sm sm:text-base truncate">Match Reguler</span>
               {matches && matches.length > 0 && (
-                <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full font-black shrink-0 ${
-                  activeTab === 'regular' ? 'bg-white text-[#274221]' : 'bg-[#F7F8F5] text-[#192118] border border-[#192118]'
-                }`}>
+                <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full font-black shrink-0 ${activeTab === 'regular' ? 'bg-white text-[#274221]' : 'bg-[#F7F8F5] text-[#192118] border border-[#192118]'
+                  }`}>
                   {matches.length}
                 </span>
               )}
@@ -133,11 +126,10 @@ function HistoryPage() {
                 <button
                   key={sport}
                   onClick={() => setActiveSportFilter(sport)}
-                  className={`shrink-0 px-3.5 py-1 rounded-full text-xs font-bold border-1.5 border-[#192118] transition-all ${
-                    activeSportFilter === sport
+                  className={`shrink-0 px-3.5 py-1 rounded-full text-xs font-bold border-1.5 border-[#192118] transition-all ${activeSportFilter === sport
                       ? 'bg-[#527D48] text-white shadow-[2px_2px_0px_#192118]'
                       : 'bg-white text-slate-700 shadow-[1px_1px_0px_#192118] hover:bg-[#E9EEE4]'
-                  }`}
+                    }`}
                 >
                   {sport}
                 </button>

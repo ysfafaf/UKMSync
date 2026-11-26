@@ -22,9 +22,6 @@ function HomePage() {
               <h1 className="text-2xl font-bold font-sketch text-[#192118] tracking-wide">
                 UKM Teknik Komputer
               </h1>
-              <p className="text-xs font-mono font-semibold text-slate-600">
-                Universitas Diponegoro • Sketch Sports Hub
-              </p>
             </div>
           </div>
 
@@ -49,13 +46,6 @@ function HomePage() {
                 <WhatsAppIcon className="w-3.5 h-3.5" />
                 <span>Komunitas WhatsApp</span>
                 <ExternalLinkIcon className="w-3 h-3 opacity-80" />
-              </a>
-              <a
-                href="/matchmaking"
-                className="btn-primary text-xs py-2 px-3.5 whitespace-nowrap hidden sm:inline-flex"
-              >
-                <ShuttlecockIcon className="w-3.5 h-3.5" />
-                <span>Sesi Match Making</span>
               </a>
             </div>
           </div>

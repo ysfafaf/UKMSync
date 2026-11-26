@@ -66,9 +66,6 @@ function ProfilePage() {
             <h1 className="text-2xl font-bold font-sketch text-[#192118] tracking-wide">
               Informasi Aplikasi
             </h1>
-            <p className="text-xs font-mono font-semibold text-slate-600">
-              Dokumentasi sistem, pengembang & panduan penggunaan
-            </p>
           </div>
         </div>
       </div>
@@ -90,9 +87,6 @@ function ProfilePage() {
           </p>
 
           <div className="mt-2.5">
-            <span className="inline-block px-3 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FEF3C7] text-[#78350F] border-2 border-[#192118] shadow-[1.5px_1.5px_0px_#192118]">
-              v1.0.0
-            </span>
           </div>
         </div>
 
@@ -219,9 +213,6 @@ function ProfilePage() {
 
         {/* ─── FOOTER COPYRIGHT TEXT ─── */}
         <div className="pt-3 pb-2 text-center">
-          <p className="text-[11px] font-mono text-slate-500 font-medium">
-            &copy; 2026 Teknik Komputer Undip &bull; Dibuat untuk Tugas Akhir Praktikum PPB
-          </p>
         </div>
       </div>
 

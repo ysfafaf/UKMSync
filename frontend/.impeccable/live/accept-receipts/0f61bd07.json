@@ -1,0 +1,11 @@
+{
+  "id": "0f61bd07",
+  "operation": "discard",
+  "variantId": null,
+  "result": {
+    "handled": true,
+    "file": "src\\components\\BottomNav.jsx",
+    "carbonize": false
+  },
+  "completedAt": "2026-11-16T10:02:34.373Z"
+}

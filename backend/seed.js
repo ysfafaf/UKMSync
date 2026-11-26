@@ -71,7 +71,7 @@ const SAMPLE_UKMS = [
       'Unit kegiatan mahasiswa bulutangkis Teknik Komputer Undip. Wadah latihan rutin, pengembangan teknik servis, smash, footwork, serta persiapan turnamen antar jurusan dan fakultas.',
     schedule: 'Senin & Rabu 16:00 - 18:00 WIB',
     location: 'GOR Badminton Undip Tembalang',
-    image_url: '/images/sample-ukm.jpg',
+    image_url: '/images/Badmin.jpg',
   },
   {
     name: 'Voli',
@@ -80,7 +80,7 @@ const SAMPLE_UKMS = [
       'Komunitas olahraga bola voli mahasiswa Teknik Komputer Undip. Fokus pada pembinaan kekompakan tim, teknik passing, servis atas/bawah, block, dan smash untuk tim putra maupun putri.',
     schedule: 'Jumat 15:30 - 17:30 WIB',
     location: 'Lapangan Voli FT Undip',
-    image_url: '/images/sample-ukm.jpg',
+    image_url: '/images/Voli.jpeg',
   },
   {
     name: 'Futsal',
@@ -89,7 +89,7 @@ const SAMPLE_UKMS = [
       'Unit kegiatan futsal Teknik Komputer Undip. Terbuka untuk seluruh mahasiswa yang ingin mengasah kemampuan mengolah bola, kelincahan, taktik permainan, dan berlaga di liga teknik.',
     schedule: 'Sabtu 09:00 - 11:00 WIB',
     location: 'Lapangan Futsal Tembalang',
-    image_url: '/images/sample-ukm.jpg',
+    image_url: '/images/Futsal.jpg',
   },
   {
     name: 'Basket',
@@ -98,7 +98,7 @@ const SAMPLE_UKMS = [
       'Wadah pembinaan bakat olahraga bola basket Teknik Komputer. Rutin mengadakan latihan drill fundamental dribbling, shooting, defense, serta kompetisi 3x3 dan 5x5.',
     schedule: 'Selasa & Kamis 16:00 - 18:00 WIB',
     location: 'Lapangan Basket FT Undip',
-    image_url: '/images/sample-ukm.jpg',
+    image_url: '/images/Basket.jpg',
   },
   {
     name: 'Ruang Karya',
@@ -107,7 +107,7 @@ const SAMPLE_UKMS = [
       'Wadah eksplorasi seni rupa dan media visual kreatif mahasiswa Teknik Komputer, meliputi fotografi, tipografi, desain grafis, ilustrasi digital, lukisan, dan kurasi pameran visual.',
     schedule: 'Kamis 15:00 - 17:00 WIB',
     location: 'Ruang Multimedia & Studio FT',
-    image_url: '/images/sample-ukm.jpg',
+    image_url: '/images/RK.jpg',
   },
   {
     name: 'Ruang Nada',
@@ -116,7 +116,7 @@ const SAMPLE_UKMS = [
       'Komunitas musik dan wadah penyaluran bakat olah instrumen (gitar, bass, drum, keyboard), vokal, dan band mahasiswa Teknik Komputer untuk sesi jamming rutin dan pertunjukan kampus.',
     schedule: 'Rabu 18:30 - 20:30 WIB',
     location: 'Studio Musik Gedung UKM Undip',
-    image_url: '/images/sample-ukm.jpg',
+    image_url: '/images/RN.jpg',
   },
   {
     name: 'Esport',
@@ -125,7 +125,7 @@ const SAMPLE_UKMS = [
       'Komunitas kompetitif e-sports Teknik Komputer Undip. Menampung dan melatih talenta gaming untuk game Mobile Legends, Tekken, PUBG Mobile, Valorant, hingga persiapan turnamen resmi.',
     schedule: 'Jumat 19:30 - 22:00 WIB',
     location: 'Online Discord & Lab Komputer',
-    image_url: '/images/sample-ukm.jpg',
+    image_url: '/images/Esport.jpeg',
   },
   {
     name: 'Trojanholic',
@@ -134,7 +134,7 @@ const SAMPLE_UKMS = [
       'Tim supporter kebanggaan Departemen Teknik Komputer Undip. Pengobar semangat, chant kebanggaan, dan koreografi solidaritas tribun dalam mengawal kontingen atlet di setiap laga.',
     schedule: 'Fleksibel (Mengikuti Jadwal Pertandingan)',
     location: 'Tribun & Arena Olahraga Undip',
-    image_url: '/images/sample-ukm.jpg',
+    image_url: '/images/Trojan.jpg',
   },
 ];
 

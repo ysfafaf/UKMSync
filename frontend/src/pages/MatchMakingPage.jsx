@@ -34,11 +34,13 @@ const SAMPLE_PLAYERS_4 = [
   'Irfan Hakim',
 ];
 
+const SESSION_STORAGE_KEY = 'matchmaking_session';
+
 function MatchMakingPage() {
   const navigate = useNavigate();
 
   // ─── STATE SETUP FORM ───────────────────────────────────────────────────────
-  const [sessionName, setSessionName] = useState('Sesi Mabar Badminton');
+  const [sessionName, setSessionName] = useState('');
   const [playerInput, setPlayerInput] = useState('');
   const [numCourts, setNumCourts] = useState(1);
   const [gameFormat, setGameFormat] = useState('Double');
@@ -58,6 +60,59 @@ function MatchMakingPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [activeModalMatch, setActiveModalMatch] = useState(null);
+
+  // ─── RESTORE DARI SESSIONSTORAGE SAAT MOUNT ────────────────────────────────
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        if (data.isSessionActive) {
+          setSessionName(data.sessionName || 'Sesi Mabar Badminton');
+          setPlayerInput(data.playerInput || '');
+          setNumCourts(data.numCourts || 1);
+          setGameFormat(data.gameFormat || 'Double');
+          setAllSessionPlayers(data.allSessionPlayers || []);
+          setPlayerPlayCounts(data.playerPlayCounts || {});
+          setMatches(data.matches || []);
+          setMatchCounter(data.matchCounter || 0);
+          setSessionStartTime(data.sessionStartTime || null);
+          setElapsedSeconds(
+            data.sessionStartTime
+              ? Math.floor((Date.now() - data.sessionStartTime) / 1000)
+              : data.elapsedSeconds || 0
+          );
+          setIsSessionActive(true);
+        }
+      }
+    } catch (_) {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    }
+  }, []); // eslint-disable-line
+
+  // ─── SIMPAN KE SESSIONSTORAGE SETIAP KALI STATE SESI BERUBAH ──────────────
+  useEffect(() => {
+    if (isSessionActive) {
+      const data = {
+        isSessionActive,
+        sessionName,
+        playerInput,
+        numCourts,
+        gameFormat,
+        allSessionPlayers,
+        playerPlayCounts,
+        matches,
+        matchCounter,
+        sessionStartTime,
+        elapsedSeconds,
+      };
+      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(data));
+    } else {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    }
+  }, [isSessionActive, sessionName, playerInput, numCourts, gameFormat,
+    allSessionPlayers, playerPlayCounts, matches, matchCounter,
+    sessionStartTime, elapsedSeconds]);
 
   // Timer stopwatch sesi
   useEffect(() => {
@@ -172,8 +227,7 @@ function MatchMakingPage() {
 
     if (parsedPlayers.length < idealNeeded) {
       setSetupError(
-        `Membutuhkan minimal ${idealNeeded} pemain untuk ${numCourts} lapangan format ${
-          gameFormat === 'Double' ? 'Ganda' : 'Tunggal'
+        `Membutuhkan minimal ${idealNeeded} pemain untuk ${numCourts} lapangan format ${gameFormat === 'Double' ? 'Ganda' : 'Tunggal'
         }. Saat ini baru ada ${parsedPlayers.length} nama.`
       );
       return;
@@ -291,6 +345,7 @@ function MatchMakingPage() {
         throw new Error(errorData.error || 'Gagal menyimpan sesi');
       }
 
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
       setIsSessionActive(false);
       setShowEndModal(false);
       navigate('/history');
@@ -303,6 +358,7 @@ function MatchMakingPage() {
 
   const handleAbortSession = () => {
     if (window.confirm('Batalkan sesi ini? Pertandingan yang belum disimpan akan dihapus.')) {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
       setIsSessionActive(false);
       setMatches([]);
       setMatchCounter(0);
@@ -335,9 +391,6 @@ function MatchMakingPage() {
                 <h1 className="text-2xl font-bold font-sketch text-[#192118] tracking-wide">
                   Match Making Badminton
                 </h1>
-                <p className="text-xs font-mono font-semibold text-slate-600">
-                  Rotasi lapangan adil & pencatatan skor sesi terpadu
-                </p>
               </div>
             </div>
           </div>
@@ -359,7 +412,6 @@ function MatchMakingPage() {
                   type="text"
                   value={sessionName}
                   onChange={(e) => setSessionName(e.target.value)}
-                  placeholder="cth: Latihan Rutin Badminton Komputer"
                   className="input-field font-semibold"
                 />
               </div>
@@ -373,11 +425,10 @@ function MatchMakingPage() {
                   <button
                     type="button"
                     onClick={() => setGameFormat('Double')}
-                    className={`py-3 px-4 rounded-xl border-2 border-[#192118] text-sm font-bold flex flex-col items-center gap-0.5 transition-all ${
-                      gameFormat === 'Double'
-                        ? 'bg-[#527D48] text-white shadow-[3px_3px_0px_#192118] translate-x-[1px] translate-y-[1px]'
-                        : 'bg-white text-slate-700 shadow-[2px_2px_0px_#192118] hover:bg-[#E9EEE4]'
-                    }`}
+                    className={`py-3 px-4 rounded-xl border-2 border-[#192118] text-sm font-bold flex flex-col items-center gap-0.5 transition-all ${gameFormat === 'Double'
+                      ? 'bg-[#527D48] text-white shadow-[3px_3px_0px_#192118] translate-x-[1px] translate-y-[1px]'
+                      : 'bg-white text-slate-700 shadow-[2px_2px_0px_#192118] hover:bg-[#E9EEE4]'
+                      }`}
                   >
                     <span className="font-sketch text-lg">Ganda (Double)</span>
                     <span className={`text-[11px] font-mono ${gameFormat === 'Double' ? 'text-white/80' : 'text-slate-500'}`}>
@@ -388,11 +439,10 @@ function MatchMakingPage() {
                   <button
                     type="button"
                     onClick={() => setGameFormat('Single')}
-                    className={`py-3 px-4 rounded-xl border-2 border-[#192118] text-sm font-bold flex flex-col items-center gap-0.5 transition-all ${
-                      gameFormat === 'Single'
-                        ? 'bg-[#527D48] text-white shadow-[3px_3px_0px_#192118] translate-x-[1px] translate-y-[1px]'
-                        : 'bg-white text-slate-700 shadow-[2px_2px_0px_#192118] hover:bg-[#E9EEE4]'
-                    }`}
+                    className={`py-3 px-4 rounded-xl border-2 border-[#192118] text-sm font-bold flex flex-col items-center gap-0.5 transition-all ${gameFormat === 'Single'
+                      ? 'bg-[#527D48] text-white shadow-[3px_3px_0px_#192118] translate-x-[1px] translate-y-[1px]'
+                      : 'bg-white text-slate-700 shadow-[2px_2px_0px_#192118] hover:bg-[#E9EEE4]'
+                      }`}
                   >
                     <span className="font-sketch text-lg">Tunggal (Single)</span>
                     <span className={`text-[11px] font-mono ${gameFormat === 'Single' ? 'text-white/80' : 'text-slate-500'}`}>
@@ -428,7 +478,7 @@ function MatchMakingPage() {
                   <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
                     Daftar Nama Pemain <span className="text-[10px] lowercase font-normal text-slate-500">(1 baris per pemain)</span>
                   </label>
-                  <span className="text-xs font-mono font-bold bg-[#FEF3C7] text-[#78350F] border border-[#192118] px-2 py-0.2 rounded-full shadow-[1px_1px_0px_#192118]">
+                  <span className="text-xs font-mono font-bold bg-[#527D48] text-white border border-[#192118] px-2 py-0.2 rounded-full shadow-[1px_1px_0px_#192118]">
                     {playerInput.split('\n').filter((n) => n.trim().length > 0).length} Terdata
                   </span>
                 </div>
@@ -437,7 +487,6 @@ function MatchMakingPage() {
                   rows="6"
                   value={playerInput}
                   onChange={(e) => setPlayerInput(e.target.value)}
-                  placeholder={`Fajar Alfian\nM. Rian Ardianto\nKevin Sanjaya\nMarcus Gideon\nHendra Setiawan\nMohammad Ahsan`}
                   className="input-field font-mono text-xs resize-none"
                 />
 
@@ -602,9 +651,8 @@ function MatchMakingPage() {
                 return (
                   <div
                     key={match.id}
-                    className={`card p-0 overflow-hidden transition-all bg-white ${
-                      isFinished ? 'opacity-90' : ''
-                    }`}
+                    className={`card p-0 overflow-hidden transition-all bg-white ${isFinished ? 'opacity-90' : ''
+                      }`}
                   >
                     {/* Header Match */}
                     <div className="bg-[#F7F8F5] border-b-2 border-[#192118] px-4 py-2 flex items-center justify-between text-xs">
@@ -619,11 +667,10 @@ function MatchMakingPage() {
 
                       <div className="flex items-center gap-2">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold border border-[#192118] ${
-                            isFinished
-                              ? 'bg-[#DCFCE7] text-[#166534]'
-                              : 'bg-[#FEF3C7] text-[#92400E] animate-pulse'
-                          }`}
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold border border-[#192118] ${isFinished
+                            ? 'bg-[#DCFCE7] text-[#166534]'
+                            : 'bg-[#FEF3C7] text-[#92400E] animate-pulse'
+                            }`}
                         >
                           {isFinished ? 'Selesai' : 'Sedang Bertanding'}
                         </span>
@@ -642,9 +689,8 @@ function MatchMakingPage() {
                       <div className="grid grid-cols-2 gap-3 items-center">
                         {/* Tim A */}
                         <div
-                          className={`p-3 rounded-2xl border-2 border-[#192118] shadow-[2px_2px_0px_#192118] text-center transition-all overflow-hidden min-w-0 ${
-                            teamAWon ? 'bg-[#E9EEE4]' : 'bg-[#F7F8F5]'
-                          }`}
+                          className={`p-3 rounded-2xl border-2 border-[#192118] shadow-[2px_2px_0px_#192118] text-center transition-all overflow-hidden min-w-0 ${teamAWon ? 'bg-[#E9EEE4]' : 'bg-[#F7F8F5]'
+                            }`}
                         >
                           <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider block">
                             Tim A
@@ -682,9 +728,8 @@ function MatchMakingPage() {
 
                         {/* Tim B */}
                         <div
-                          className={`p-3 rounded-2xl border-2 border-[#192118] shadow-[2px_2px_0px_#192118] text-center transition-all overflow-hidden min-w-0 ${
-                            teamBWon ? 'bg-[#E9EEE4]' : 'bg-[#F7F8F5]'
-                          }`}
+                          className={`p-3 rounded-2xl border-2 border-[#192118] shadow-[2px_2px_0px_#192118] text-center transition-all overflow-hidden min-w-0 ${teamBWon ? 'bg-[#E9EEE4]' : 'bg-[#F7F8F5]'
+                            }`}
                         >
                           <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider block">
                             Tim B
@@ -735,11 +780,10 @@ function MatchMakingPage() {
                         <button
                           type="button"
                           onClick={() => toggleMatchStatus(match.id)}
-                          className={`px-3.5 py-1.5 rounded-full text-xs font-bold border-2 border-[#192118] shadow-[2px_2px_0px_#192118] transition-all active:translate-x-0.5 active:translate-y-0.5 ${
-                            isFinished
-                              ? 'bg-white text-slate-700 hover:bg-[#E9EEE4]'
-                              : 'bg-[#16A34A] text-white hover:bg-[#15803D]'
-                          }`}
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-bold border-2 border-[#192118] shadow-[2px_2px_0px_#192118] transition-all active:translate-x-0.5 active:translate-y-0.5 ${isFinished
+                            ? 'bg-white text-slate-700 hover:bg-[#E9EEE4]'
+                            : 'bg-[#16A34A] text-white hover:bg-[#15803D]'
+                            }`}
                         >
                           {isFinished ? 'Ubah Skor' : 'Tandai Selesai'}
                         </button>
@@ -840,11 +884,10 @@ function MatchMakingPage() {
             <div className="pt-2 flex gap-3">
               <button
                 onClick={() => toggleMatchStatus(activeModalMatch.id)}
-                className={`flex-1 py-3 rounded-full font-bold text-xs border-2 border-[#192118] shadow-[2px_2px_0px_#192118] ${
-                  activeModalMatch.status === 'finished'
-                    ? 'bg-white text-slate-700'
-                    : 'bg-[#16A34A] text-white'
-                }`}
+                className={`flex-1 py-3 rounded-full font-bold text-xs border-2 border-[#192118] shadow-[2px_2px_0px_#192118] ${activeModalMatch.status === 'finished'
+                  ? 'bg-white text-slate-700'
+                  : 'bg-[#16A34A] text-white'
+                  }`}
               >
                 {activeModalMatch.status === 'finished' ? 'Tandai Belum Selesai' : 'Tandai Selesai'}
               </button>

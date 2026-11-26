@@ -23,6 +23,8 @@ const SPORTS = [
   { name: 'Futsal', icon: SoccerIcon },
 ];
 
+const SCOREBOARD_STORAGE_KEY = 'scoreboard_match';
+
 function ScoreboardPage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -40,16 +42,66 @@ function ScoreboardPage() {
   const [seconds, setSeconds] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
   const timerRef = useRef(null);
+  // Simpan timestamp kapan timer terakhir berjalan untuk hitung elapsed saat restore
+  const startTimestampRef = useRef(null);
 
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
 
+  // ─── RESTORE DARI SESSIONSTORAGE SAAT MOUNT ────────────────────────────────
   useEffect(() => {
+    // Jika ada state dari navigation (navigasi dari halaman lain), prioritaskan itu
     if (matchState?.team_a_name && matchState?.team_b_name) {
       setIsSetup(false);
       setIsRunning(true);
+      return;
+    }
+    // Coba restore dari sessionStorage
+    try {
+      const saved = sessionStorage.getItem(SCOREBOARD_STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        if (!data.isSetup) {
+          setSportType(data.sportType || 'Badminton');
+          setTeamAName(data.teamAName || '');
+          setTeamBName(data.teamBName || '');
+          setScoreA(data.scoreA || 0);
+          setScoreB(data.scoreB || 0);
+          // Hitung elapsed yang sudah berlalu selama tab tutup/refresh
+          const elapsed = data.wasRunning && data.pausedAt
+            ? data.seconds + Math.floor((Date.now() - data.pausedAt) / 1000)
+            : data.seconds || 0;
+          setSeconds(elapsed);
+          setIsSetup(false);
+          // Lanjutkan timer jika sebelumnya sedang berjalan
+          setIsRunning(data.wasRunning || false);
+        }
+      }
+    } catch (_) {
+      sessionStorage.removeItem(SCOREBOARD_STORAGE_KEY);
     }
   }, []); // eslint-disable-line
+
+  // ─── SIMPAN KE SESSIONSTORAGE SETIAP KALI STATE BERUBAH ───────────────────
+  useEffect(() => {
+    if (!isSetup) {
+      const data = {
+        isSetup: false,
+        sportType,
+        teamAName,
+        teamBName,
+        scoreA,
+        scoreB,
+        seconds,
+        wasRunning: isRunning,
+        // Simpan timestamp saat ini agar saat restore bisa hitung elapsed
+        pausedAt: Date.now(),
+      };
+      sessionStorage.setItem(SCOREBOARD_STORAGE_KEY, JSON.stringify(data));
+    } else {
+      sessionStorage.removeItem(SCOREBOARD_STORAGE_KEY);
+    }
+  }, [isSetup, sportType, teamAName, teamBName, scoreA, scoreB, seconds, isRunning]);
 
   useEffect(() => {
     if (isRunning) {
@@ -118,6 +170,7 @@ function ScoreboardPage() {
         throw new Error(data.message || 'Gagal menyimpan pertandingan');
       }
 
+      sessionStorage.removeItem(SCOREBOARD_STORAGE_KEY);
       navigate('/history?tab=regular');
     } catch (err) {
       setSaveError(err.message);
@@ -163,11 +216,10 @@ function ScoreboardPage() {
                       key={item.name}
                       type="button"
                       onClick={() => setSportType(item.name)}
-                      className={`p-3 rounded-xl border-2 border-[#192118] text-center font-bold text-xs transition-all flex flex-col items-center gap-2 ${
-                        selected
+                      className={`p-3 rounded-xl border-2 border-[#192118] text-center font-bold text-xs transition-all flex flex-col items-center gap-2 ${selected
                           ? 'bg-[#527D48] text-white shadow-[3px_3px_0px_#192118] translate-x-[1px] translate-y-[1px]'
                           : 'bg-white text-slate-700 shadow-[2px_2px_0px_#192118] hover:bg-[#E9EEE4]'
-                      }`}
+                        }`}
                     >
                       <Icon className={`w-5 h-5 ${selected ? 'text-white' : 'text-[#527D48]'}`} />
                       <span>{item.name}</span>
@@ -186,7 +238,6 @@ function ScoreboardPage() {
                 type="text"
                 value={teamAName}
                 onChange={(e) => setTeamAName(e.target.value)}
-                placeholder="cth: Teknik Komputer A"
                 className="input-field"
               />
             </div>
@@ -200,7 +251,6 @@ function ScoreboardPage() {
                 type="text"
                 value={teamBName}
                 onChange={(e) => setTeamBName(e.target.value)}
-                placeholder="cth: Teknik Elektro B"
                 className="input-field"
               />
             </div>
@@ -247,7 +297,10 @@ function ScoreboardPage() {
           </div>
 
           <button
-            onClick={() => setIsSetup(true)}
+            onClick={() => {
+              sessionStorage.removeItem(SCOREBOARD_STORAGE_KEY);
+              setIsSetup(true);
+            }}
             className="btn-secondary py-1 px-3 text-xs"
           >
             Ubah Tim

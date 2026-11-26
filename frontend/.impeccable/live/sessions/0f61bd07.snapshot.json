@@ -1,0 +1,65 @@
+{
+  "id": "0f61bd07",
+  "phase": "discarded",
+  "pageUrl": "/",
+  "sourceFile": "src/components/BottomNav.jsx",
+  "previewFile": null,
+  "previewMode": null,
+  "expectedVariants": 3,
+  "arrivedVariants": 3,
+  "visibleVariant": 3,
+  "paramValues": {},
+  "pendingEventSeq": null,
+  "pendingEvent": null,
+  "deliveryLease": null,
+  "checkpointRevision": 16,
+  "browserCheckpointRevision": 16,
+  "publicationCheckpointRevision": 0,
+  "activeOwner": "0a42fc58",
+  "sourceMarkers": {},
+  "fallbackMode": null,
+  "generationPhase": "all_variants_ready",
+  "generationCompletedAt": 1794823259752,
+  "generationTimings": {
+    "picked_up": {
+      "at": 1794823185183,
+      "durationMs": null
+    },
+    "scaffolding": {
+      "at": 1794823185185,
+      "durationMs": null
+    },
+    "source_ready": {
+      "at": 1794823186714,
+      "durationMs": 1525.329
+    },
+    "generation_ready": {
+      "at": 1794823186717,
+      "durationMs": null
+    },
+    "first_reviewable": {
+      "at": 1794823307771,
+      "durationMs": null
+    },
+    "second_reviewable": {
+      "at": 1794823307771,
+      "durationMs": null
+    },
+    "all_variants_ready": {
+      "at": 1794823307771,
+      "durationMs": null
+    }
+  },
+  "variantPlan": null,
+  "generationCanceled": true,
+  "generationCanceledAt": 1794823353989,
+  "cancelReason": "discard",
+  "annotationArtifacts": [],
+  "mountedVariants": [],
+  "mountFailures": [],
+  "renderState": "pending",
+  "diagnostics": [],
+  "updatedAt": "2026-11-16T10:02:36.561Z",
+  "__journalBytes": 42294,
+  "__nextSeq": 30
+}
