@@ -53,6 +53,7 @@ const DEVELOPER_INFO = [
 
 function ProfilePage() {
   const [showGuideModal, setShowGuideModal] = useState(false);
+  const [showTaModal, setShowTaModal] = useState(false);
 
   return (
     <div className="min-h-screen pb-16">
@@ -208,6 +209,16 @@ function ProfilePage() {
               <HelpCircleIcon className="w-4 h-4" />
               <span>Panduan Singkat Penggunaan</span>
             </button>
+
+            {/* Tombol Info Tugas Akhir (NIM & Judul) */}
+            <button
+              type="button"
+              onClick={() => setShowTaModal(true)}
+              className="sm:col-span-2 inline-flex items-center justify-center gap-2 bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#192118] font-bold text-xs py-2.5 px-4 rounded-full border-2 border-[#192118] shadow-[2px_2px_0px_#192118] hover:translate-x-[1px] hover:translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] transition-all text-center"
+            >
+              <AcademicCapIcon className="w-4 h-4 text-[#78350F]" />
+              <span>Lihat Info Tugas Akhir (NIM &amp; Judul)</span>
+            </button>
           </div>
         </div>
 
@@ -303,6 +314,73 @@ function ProfilePage() {
                 className="btn-secondary py-1.5 px-5 text-xs font-bold"
               >
                 Tutup Panduan
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── DIALOG INFO TUGAS AKHIR ─── */}
+      {showTaModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ta-dialog-title"
+          onClick={() => setShowTaModal(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-3xl border-3 border-[#192118] shadow-[6px_6px_0px_#192118] w-full max-w-md overflow-hidden animate-scale-up"
+          >
+            {/* Header Dialog */}
+            <div className="bg-[#527D48] text-white px-5 py-4 flex items-center justify-between border-b-2 border-[#192118]">
+              <div className="flex items-center gap-2">
+                <AcademicCapIcon className="w-5 h-5 text-white" />
+                <h3 id="ta-dialog-title" className="text-lg font-bold font-sketch tracking-wide">
+                  Informasi Tugas Akhir
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowTaModal(false)}
+                className="w-7 h-7 rounded-lg bg-white hover:bg-[#E9EEE4] text-[#192118] border border-[#192118] shadow-[1px_1px_0px_#192118] flex items-center justify-center transition-all"
+                aria-label="Tutup dialog"
+              >
+                <CloseIcon className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Konten Dialog */}
+            <div className="p-5 bg-[#F7F8F5] space-y-3">
+              <div className="bg-white border-2 border-[#192118] shadow-[2px_2px_0px_#192118] rounded-2xl p-3.5">
+                <p className="text-[11px] font-mono font-bold text-slate-500 uppercase">
+                  NIM
+                </p>
+                <p className="text-sm font-mono font-extrabold text-[#192118] mt-1">
+                  21120124130100
+                </p>
+              </div>
+
+              <div className="bg-white border-2 border-[#192118] shadow-[2px_2px_0px_#192118] rounded-2xl p-3.5">
+                <p className="text-[11px] font-mono font-bold text-slate-500 uppercase">
+                  Judul Tugas Akhir
+                </p>
+                <p className="text-sm font-bold text-[#192118] mt-1 leading-snug">
+                  UKMSync - Sistem Manajemen UKM &amp; Papan Skor Multi-Sport Terpadu
+                </p>
+              </div>
+            </div>
+
+            {/* Footer Dialog */}
+            <div className="border-t-2 border-[#192118] px-5 py-3 bg-white flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShowTaModal(false)}
+                className="btn-primary py-1.5 px-5 text-xs font-bold"
+              >
+                Tutup
               </button>
             </div>
           </div>

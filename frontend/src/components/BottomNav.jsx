@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { path: '/', label: 'Home', icon: HomeIcon, exact: true },
   { path: '/matchmaking', label: 'Match Making', icon: MatchMakingIcon },
   { path: '/scoreboard', label: 'Scoreboard', icon: ScoreboardIcon },
-  { path: '/history', label: 'Riwayat', icon: HistoryIcon },
+  { path: '/history', label: 'Histori', icon: HistoryIcon },
   { path: '/profile', label: 'Profil', icon: ProfileIcon },
 ];
 
